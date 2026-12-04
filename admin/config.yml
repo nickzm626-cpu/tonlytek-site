@@ -1,0 +1,90 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/tonlytek-website
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+# 如果使用 Git Gateway（替代方案，不需要配置 OAuth App）
+# backend:
+#   name: git-gateway
+#   branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+site_url: https://tonlytek.com
+logo_url: https://tonlytek.com/images/logo.png
+
+# 产品数据集合
+collections:
+  - name: "products"
+    label: "产品管理"
+    label_singular: "产品"
+    file: "data/products.json"
+    format: json
+    editor:
+      preview: false
+    fields:
+      - name: "products"
+        label: "产品列表"
+        widget: "list"
+        allow_add: true
+        allow_delete: true
+        collapsed: true
+        summary: "{{fields.title}}"
+        fields:
+          - label: "产品名称"
+            name: "title"
+            widget: "string"
+            required: true
+
+          - label: "产品分类"
+            name: "category"
+            widget: "select"
+            required: true
+            options:
+              - { label: "KVM 切换器", value: "kvm" }
+              - { label: "无线延长器", value: "wireless" }
+              - { label: "IP 音视频传输", value: "ip" }
+              - { label: "分布式矩阵", value: "matrix" }
+              - { label: "AV 分配器", value: "distribution" }
+              - { label: "AV 处理器", value: "processing" }
+
+          - label: "分类显示名称"
+            name: "category_label"
+            widget: "select"
+            required: true
+            options:
+              - { label: "KVM Switching", value: "KVM Switching" }
+              - { label: "Wireless Extenders", value: "Wireless Extenders" }
+              - { label: "Video/Audio over IP", value: "Video/Audio over IP" }
+              - { label: "Distributed Matrix", value: "Distributed Matrix" }
+              - { label: "AV Distribution", value: "AV Distribution" }
+              - { label: "AV Processing", value: "AV Processing" }
+
+          - label: "产品描述"
+            name: "description"
+            widget: "text"
+            required: true
+
+          - label: "产品图片"
+            name: "image"
+            widget: "image"
+            required: false
+            hint: "上传产品图片（可选）"
+
+  # 公司信息单页
+  - name: "settings"
+    label: "网站设置"
+    files:
+      - name: "company"
+        label: "公司信息"
+        file: "data/company.json"
+        format: json
+        fields:
+          - { label: "公司名称", name: "name", widget: "string" }
+          - { label: "公司简介", name: "description", widget: "text" }
+          - { label: "成立年份", name: "founded", widget: "string" }
+          - { label: "地址", name: "address", widget: "text" }
+          - { label: "邮箱", name: "email", widget: "string" }

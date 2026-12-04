@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Shenzhen Tonly Technology Co.Ltd</title>
+    <meta name="description" content="Tonly Technology products: KVM Switching, Wireless Extenders, Video/Audio over IP, Distributed Matrix, AV Distribution and Processing.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="icon" href="images/logo.png">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Tonly Technology" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="logo-icon" style="display:none">T</div>
+                <span>Tonly Technology</span>
+            </a>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="products.html" class="active">Products</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <div class="page-header" id="products-banner">
+        <div class="container">
+            <h1>Our Products</h1>
+            <p>Comprehensive audio visual solutions for professional applications</p>
+        </div>
+    </div>
+
+    <section class="products-page">
+        <div class="container">
+            <div id="products-container">
+                <div class="loading">Loading products...</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">T</div>
+                        <span>Tonly Technology</span>
+                    </div>
+                    <p id="footer-desc">Shenzhen Tonly Technology Co.Ltd - Dedicated to providing innovative, easy-to-use, stable and affordable audio visual solutions since 2012.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html#kvm">KVM Switching</a></li>
+                        <li><a href="products.html#wireless">Wireless Extenders</a></li>
+                        <li><a href="products.html#ip">Video/Audio over IP</a></li>
+                        <li><a href="products.html#matrix">Distributed Matrix</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><span class="icon">📍</span> <span id="footer-address">Room 403, Block B, Huafeng Internet Creative Park, No.107 Gonghe Gongye Rd., Bao'an District, Shenzhen, China</span></p>
+                    <p><span class="icon">✉️</span> <span id="footer-email">info@tonlytek.com</span></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Shenzhen Tonly Technology Co.Ltd. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+    const categoryIcons = {
+        kvm: '🖥️',
+        wireless: '📡',
+        ip: '🌐',
+        matrix: '🔀',
+        distribution: '📶',
+        processing: '⚙️'
+    };
+
+    const categoryDesc = {
+        kvm: 'High-performance keyboard, video and mouse switching solutions',
+        wireless: 'Cutting-edge wireless HDMI transmission solutions',
+        ip: 'Network-based AV distribution for modern infrastructure',
+        matrix: 'Scalable matrix switching for complex AV environments',
+        distribution: 'Professional signal distribution amplifiers and splitters',
+        processing: 'Signal processing, scaling and conversion solutions'
+    };
+
+    async function loadProducts() {
+        try {
+            const response = await fetch('data/products.json');
+            const data = await response.json();
+            const products = data.products || data;
+            renderProducts(products);
+        } catch (err) {
+            document.getElementById('products-container').innerHTML = 
+                '<div style="text-align:center;padding:60px;color:#999;">Failed to load products. Please try again later.</div>';
+            console.error('Failed to load products:', err);
+        }
+    }
+
+    function renderProducts(products) {
+        const grouped = {};
+        products.forEach(p => {
+            if (!grouped[p.category]) grouped[p.category] = [];
+            grouped[p.category].push(p);
+        });
+
+        const container = document.getElementById('products-container');
+        let html = '';
+
+        for (const [cat, items] of Object.entries(grouped)) {
+            const icon = categoryIcons[cat] || '📦';
+            const desc = categoryDesc[cat] || '';
+            const label = items[0].category_label || cat;
+
+            html += `
+            <div class="product-category" id="${cat}">
+                <div class="category-header">
+                    <div class="category-icon">${icon}</div>
+                    <div>
+                        <h2>${label}</h2>
+                        <p>${desc}</p>
+                    </div>
+                </div>
+                <div class="product-list">
+                    ${items.map(item => `
+                    <div class="product-item">
+                        <div class="product-img-wrap">
+                            ${item.image ? `<img src="${item.image}" alt="${item.title}" loading="lazy">` : '<div class="product-img-placeholder">📷</div>'}
+                        </div>
+                        <div class="product-info">
+                            <h4>${item.title}</h4>
+                            <p>${item.description}</p>
+                            ${item.detail_image ? `<div class="detail-image"><img src="${item.detail_image}" alt="${item.title} diagram" loading="lazy"></div>` : ''}
+                            <a href="contact.html" class="read-more">Inquire →</a>
+                        </div>
+                    </div>
+                    `).join('')}
+                </div>
+            </div>
+            `;
+        }
+
+        container.innerHTML = html;
+    }
+
+    // 加载公司信息到页脚
+    async function loadCompanyInfo() {
+        try {
+            const res = await fetch('data/company.json');
+            const company = await res.json();
+            document.getElementById('footer-desc').textContent = company.name + ' - Dedicated to providing innovative, easy-to-use, stable and affordable audio visual solutions since ' + company.founded + '.';
+            document.getElementById('footer-address').textContent = company.address;
+            document.getElementById('footer-email').textContent = company.email;
+
+            const banner = document.getElementById('products-banner');
+            banner.style.backgroundImage = 'linear-gradient(135deg, rgba(13,59,102,0.92) 0%, rgba(26,95,158,0.88) 100%), url(images/banners/banner-products.png)';
+            banner.style.backgroundSize = 'cover';
+            banner.style.backgroundPosition = 'center';
+        } catch (e) {}
+    }
+
+    loadProducts();
+    loadCompanyInfo();
+    </script>
+</body>
+</html>

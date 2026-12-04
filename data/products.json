@@ -1,0 +1,114 @@
+[
+  {
+    "title": "3 Ports 8K DisplayPort 1.4 Bi-mode KVM Switch",
+    "category": "kvm",
+    "category_label": "KVM Switching",
+    "description": "Professional 3-port KVM switch supporting 8K resolution via DisplayPort 1.4. Bi-mode operation for flexible device management. Ideal for banks, home offices, designers, and engineers requiring multiple monitor setups.",
+    "image": "images/products/kvm-dual-display.jpg",
+    "detail_image": ""
+  },
+  {
+    "title": "2 Port 8K HDMI KVM Switch with USB 3.0 Hub",
+    "category": "kvm",
+    "category_label": "KVM Switching",
+    "description": "Dual-port 8K HDMI KVM switch featuring integrated USB 3.0 hub for seamless peripheral sharing between devices. Supports dual-display scenarios where 2 monitors are required.",
+    "image": "images/products/kvm-dual-display.jpg",
+    "detail_image": ""
+  },
+  {
+    "title": "2 Ports 8K DisplayPort 1.4 Bi-mode KVM Switch",
+    "category": "kvm",
+    "category_label": "KVM Switching",
+    "description": "Compact 2-port DisplayPort 1.4 KVM switch with 8K support and bi-mode switching capability. Perfect for professional workstations and gaming setups.",
+    "image": "images/products/kvm-dual-display.jpg",
+    "detail_image": ""
+  },
+  {
+    "title": "60GHz Millimeter Wave HDMI 1080P Wireless Extender",
+    "category": "wireless",
+    "category_label": "Wireless Extenders",
+    "description": "Ultra-low latency wireless HDMI extender utilizing 60GHz millimeter wave technology for uncompressed 1080P transmission. Plug and play - no software installation required.",
+    "image": "images/products/wireless-millimeter.jpg",
+    "detail_image": "images/products/product-detail-1.png"
+  },
+  {
+    "title": "50m HDMI 1080P Wireless Extender",
+    "category": "wireless",
+    "category_label": "Wireless Extenders",
+    "description": "Reliable wireless HDMI solution with up to 50 meters range, supporting full 1080P resolution. Suitable for gamers and small home theater setups.",
+    "image": "images/products/wireless-millimeter.jpg",
+    "detail_image": ""
+  },
+  {
+    "title": "200m HDMI 1080P Wireless Extender",
+    "category": "wireless",
+    "category_label": "Wireless Extenders",
+    "description": "Long-range wireless HDMI extender capable of transmitting 1080P signals up to 200 meters. Ideal for large venues and outdoor applications.",
+    "image": "images/products/wireless-millimeter.jpg",
+    "detail_image": ""
+  },
+  {
+    "title": "2.4G/5G Wireless HDMI Extender",
+    "category": "wireless",
+    "category_label": "Wireless Extenders",
+    "description": "Dual-band wireless HDMI extender supporting 4K@30Hz 4:4:4 with JPEG 2000 compression. Range: Cat5e 100m / Cat6 150m. Low latency <40ms.",
+    "image": "images/products/wireless-millimeter.jpg",
+    "detail_image": ""
+  },
+  {
+    "title": "4K Full Function 100M Long Distance Extender (HT129)",
+    "category": "ip",
+    "category_label": "Video/Audio over IP",
+    "description": "Professional 4K extender with full functionality over 100 meters. Supports local loop-out and KVM remote control. Ideal for CCTV projects, education systems, conference rooms, performance halls, concerts, and construction projects.",
+    "image": "images/products/extender-ht129.jpg",
+    "detail_image": "images/products/connection-diagram-1.png"
+  },
+  {
+    "title": "IP-Based AV Transmitter & Receiver Series (DT241M)",
+    "category": "ip",
+    "category_label": "Video/Audio over IP",
+    "description": "Comprehensive IP-based audio video transmission solutions enabling flexible, scalable AV distribution over standard network infrastructure. Many-to-many application over Ethernet (99 to 99 max).",
+    "image": "images/products/extender-ht129.jpg",
+    "detail_image": "images/products/system-architecture.png"
+  },
+  {
+    "title": "Distributed Matrix Switching System",
+    "category": "matrix",
+    "category_label": "Distributed Matrix",
+    "description": "High-performance distributed matrix systems for complex AV routing requirements. Supports multiple input/output configurations with seamless switching.",
+    "image": "images/products/system-architecture.png",
+    "detail_image": ""
+  },
+  {
+    "title": "HDMI Distribution Amplifiers",
+    "category": "distribution",
+    "category_label": "AV Distribution",
+    "description": "Professional-grade HDMI distribution amplifiers for splitting and amplifying AV signals to multiple displays. Ensures signal integrity across all outputs.",
+    "image": "images/products/connection-diagram-1.png",
+    "detail_image": ""
+  },
+  {
+    "title": "Audio/Video Splitters",
+    "category": "distribution",
+    "category_label": "AV Distribution",
+    "description": "High-quality AV splitters supporting various formats and resolutions for professional installations. Compatible with HDMI, DisplayPort, and other standards.",
+    "image": "images/products/connection-diagram-1.png",
+    "detail_image": ""
+  },
+  {
+    "title": "Video Scalers & Converters",
+    "category": "processing",
+    "category_label": "AV Processing",
+    "description": "Professional video scaling and format conversion solutions for seamless signal compatibility across different display systems. Supports up to 8K resolution.",
+    "image": "images/products/product-detail-1.png",
+    "detail_image": ""
+  },
+  {
+    "title": "Format Adapters",
+    "category": "processing",
+    "category_label": "AV Processing",
+    "description": "Comprehensive format adapter solutions bridging different AV standards and interfaces. Ensures compatibility between legacy and modern equipment.",
+    "image": "images/products/product-detail-1.png",
+    "detail_image": ""
+  }
+]
